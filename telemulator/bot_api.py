@@ -523,7 +523,28 @@ def _get_me(runtime: BotRuntime, params: dict[str, Any]) -> Response:
     user["username"] = f"telemulator{user['id']}"
   user["can_join_groups"] = True
   user["can_read_all_group_messages"] = not runtime.privacy_mode
+  # The real Bot API always returns these flags from getMe, and since aiogram
+  # 3.34 they are required (getMe now parses into BotFullInfo). Without them the
+  # bot dies with ClientDecodeError before polling even starts. False is the
+  # honest value for a bare BotFather bot: the emulator enables none of these.
+  # setdefault so a flag set explicitly on the bot profile is not overwritten.
+  for flag in _GET_ME_FALSE_FLAGS:
+    user.setdefault(flag, False)
   return _ok(user)
+
+
+_GET_ME_FALSE_FLAGS = (
+  "supports_guest_queries",
+  "supports_inline_queries",
+  "needs_inline_query_location",
+  "can_connect_to_business",
+  "has_main_web_app",
+  "has_topics_enabled",
+  "allows_users_to_create_topics",
+  "has_topic_sidebar",
+  "can_manage_bots",
+  "supports_join_request_queries",
+)
 
 
 def _send_message(

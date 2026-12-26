@@ -137,6 +137,15 @@ button {
   background: #2b5278;
 }
 
+.bubble a {
+  color: #6ab3f3;
+}
+
+.bubble pre {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
 .bubble img {
   display: block;
   max-width: 100%;

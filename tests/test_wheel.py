@@ -46,5 +46,5 @@ def test_wheel_carries_the_method_catalog(wheel: Path) -> None:
 def test_wheel_carries_the_web_client(wheel: Path) -> None:
   with zipfile.ZipFile(wheel) as archive:
     names = archive.namelist()
-  for asset in ("index.html", "style.css", "app.js"):
+  for asset in ("index.html", "style.css", "app.js", "markup.js"):
     assert f"telemulator/web/{asset}" in names, asset

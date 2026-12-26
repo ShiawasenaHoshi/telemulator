@@ -92,7 +92,7 @@ function bubble(msg, myId) {
   } else if (msg.left_chat_member) {
     text.textContent = msg.left_chat_member.first_name;
   } else {
-    text.textContent = msg.text || msg.caption || "";
+    text.appendChild(renderBody(msg.text || msg.caption || "", msg.parse_mode));
   }
   el.appendChild(text);
   if (!msg.from && msg.sender_chat) {
