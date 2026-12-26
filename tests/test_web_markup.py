@@ -57,7 +57,7 @@ def render(body: str, parse_mode: str | None = "HTML") -> object:
     ("Hello <b>world</b>!", ["#root", "Hello ", ["b", "world"], "!"]),
     ("<b>a <i>b</i></b>\nc", ["#root", ["b", "a ", ["i", "b"]], "\nc"]),
     ("<strong>a</strong><del>b</del>", ["#root", ["b", "a"], ["s", "b"]]),
-    ("&lt;b&gt; &amp;amp; &#1071;", ["#root", "<b> &amp; Я"]),
+    ("&lt;b&gt; &amp;amp; &#233;", ["#root", "<b> &amp; é"]),
     (
       '<a href="https://e.com/?a=1&amp;b=2">x</a>',
       ["#root", ["a https://e.com/?a=1&b=2", "x"]],
